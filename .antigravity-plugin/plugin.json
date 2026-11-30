@@ -1,0 +1,26 @@
+{
+  "name": "polyhelm",
+  "displayName": "Polyhelm",
+  "version": "0.1.0",
+  "description": "Skills that route each part of a task to the AI model best at it, paid or free, and have a different model check the result.",
+  "suggestedPrompts": [
+    "Split this task across the models I have",
+    "Get a second opinion on this patch"
+  ],
+  "category": "Developer Tools",
+  "keywords": [
+    "skills",
+    "multi-model",
+    "routing",
+    "code-review",
+    "free-models"
+  ],
+  "author": {
+    "name": "Mihai-Alexandru Barascu",
+    "url": "https://github.com/MihaiBarascu"
+  },
+  "homepage": "https://github.com/MihaiBarascu/polyhelm",
+  "repository": "https://github.com/MihaiBarascu/polyhelm",
+  "license": "MIT",
+  "logo": "assets/logo.svg"
+}

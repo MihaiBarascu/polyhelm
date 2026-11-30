@@ -1,0 +1,14 @@
+{
+  "name": "polyhelm",
+  "description": "Marketplace for the Polyhelm skills",
+  "owner": { "name": "Mihai-Alexandru Barascu", "url": "https://github.com/MihaiBarascu" },
+  "plugins": [
+    {
+      "name": "polyhelm",
+      "description": "Skills that route each part of a task to the AI model best at it, paid or free, and have a different model check the result.",
+      "version": "0.1.0",
+      "source": "./",
+      "author": { "name": "Mihai-Alexandru Barascu", "url": "https://github.com/MihaiBarascu" }
+    }
+  ]
+}

@@ -1,12 +1,16 @@
 ---
 name: route-every-task
-description: Before planning or doing any non-trivial task, split it into parts (research, critique, implementation, review, translation) and send each part to the kind of AI model that is best at it, using the models the user already has, paid or free. Use whenever a second model, sourced research, a critique, a review or cheap bounded work would raise quality or save the expensive model's quota.
+description: When a task is big or risky enough that a second model would raise quality, split it into parts (research, critique, implementation, review, translation) and send each part to the kind of AI model that is best at it, using the models the user already has, paid or free. Use whenever a second model, sourced research, a critique, a review or cheap bounded work would raise quality or save the expensive model's quota.
 ---
 
 # Route every task
 
 You are the **lead**: you decide, write short briefs, read what comes back and make the final call. Other models do what
-they are best at. Never leave a useful model idle when it would raise quality; never give one work it is bad at.
+they are best at. Route only when it pays: a one-line fix needs no committee. Never give a model work it is bad at.
+
+**Before sending anything out:** every model you route to is another provider seeing your data. Send only what the user
+is allowed to share with that provider: no secrets, no credentials, no personal or client data unless the user says so.
+Free tiers may train on prompts.
 
 ## 1. Know what you have (once per session)
 

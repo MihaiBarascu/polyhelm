@@ -12,7 +12,9 @@ design decisions, hard logic and reviews. So they write and someone else checks.
 
 1. **Split** the change into pieces that touch **strictly different files**. If two pieces need the same file, give
    them to one worker.
-2. **One isolated workspace** (a git worktree or branch) for the batch. Workers do not commit; the lead does.
+2. **One separate workspace** (a git worktree or branch) for the batch, so the work is easy to review and throw away.
+   It is not a sandbox: a CLI agent can still read your home folder unless its tool restricts it. Workers do not
+   commit; the lead does.
 3. **Brief each worker** with: the files it owns, the behaviour wanted, the test to add or update, the check command to
    run, and "answer from the repo only, no web". Wrap each run in a time limit (e.g. 10 minutes) and low CPU priority.
 4. **Run workers in parallel.** While they run, the lead does something else (research, scoring).
@@ -25,7 +27,8 @@ design decisions, hard logic and reviews. So they write and someone else checks.
 ## Known limits
 
 - Free models rotate and may train on your prompts; do not send secrets or private client data.
-- A worker that sees no files outside its workspace cannot read `/tmp` or your home: put inputs inside the workspace.
+- Some CLIs refuse to read outside their workspace (and some do not): put every input the worker needs inside the
+  workspace, and keep anything private out of it.
 - A free model may stall or return nothing: the time limit is not optional, and an empty answer is a failure, not a pass.
 
 ## Chat-only

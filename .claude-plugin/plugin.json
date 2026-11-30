@@ -1,0 +1,10 @@
+{
+  "name": "polyhelm",
+  "description": "Skills that route each part of a task to the AI model best at it, paid or free, and have a different model check the result.",
+  "version": "0.1.0",
+  "author": { "name": "Mihai-Alexandru Barascu", "url": "https://github.com/MihaiBarascu" },
+  "homepage": "https://github.com/MihaiBarascu/polyhelm",
+  "repository": "https://github.com/MihaiBarascu/polyhelm",
+  "license": "MIT",
+  "keywords": ["skills", "multi-model", "routing", "code-review", "free-models", "agents"]
+}

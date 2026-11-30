@@ -1,0 +1,6 @@
+{
+  "name": "polyhelm",
+  "description": "Skills that route each part of a task to the AI model best at it, paid or free, and have a different model check the result.",
+  "version": "0.1.0",
+  "contextFileName": "GEMINI.md"
+}

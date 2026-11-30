@@ -1,0 +1,5 @@
+- [ ] Linked lesson card or issue with evidence (baseline, before → after, number of runs)
+- [ ] Skills still speak in tiers; model names only in a dated `snapshots/` file
+- [ ] The skill's *Chat-only* section still works
+- [ ] `python scripts/validate.py` passes
+- [ ] No client data, private URLs, credentials, or automation against a service's terms
