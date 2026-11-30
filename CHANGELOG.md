@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Add hypothesis lesson card on dual-provider diff review catching a state-mutation bug missed by a single reviewer.
 - CONTRIBUTING defines clear evidence.
 
 ## 0.1.0 (2026-11-30)
