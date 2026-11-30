@@ -17,4 +17,4 @@ How:
    warning about (mark it as a known limit).
 3. Write skills in tiers, not model names; put names in a dated `snapshots/` file.
 4. No client data, private URLs, credentials, or scripts that automate a service against its terms.
-5. Keep each skill short enough to paste into a chat, and keep its *Chat-only* section working.
+5. Keep each skill short; put long reference material in the skill's own folder.

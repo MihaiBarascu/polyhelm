@@ -58,8 +58,3 @@ for no-cost work, `free-models`.
 
 After a task where a routing choice clearly won or failed, write a lesson card (template in the Polyhelm lessons,
 https://github.com/MihaiBarascu/polyhelm/tree/main/lessons). Change the tier table only after comparable runs agree.
-
-## Chat-only
-
-No terminal? Do the same with chat tabs: open one chat per tier you have, paste each its part with the same brief, then
-paste the answers into the lead chat and ask it to compare them and say what two of them agree on.

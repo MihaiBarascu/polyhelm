@@ -6,12 +6,10 @@
 
 Most people pick one assistant and ask it everything, while paying for chat apps they barely use and ignoring free models that could do half the work. But a visual model judges a screenshot better than it finds a
 root cause. A search-grounded model checks a fact better than it writes code. A free model can make a small, tested fix
-at no cost, as long as someone else reviews it. Polyhelm is a set of skills that teaches your agent, or you in a chat
-window, to split the work this way and to cross-check what comes back.
+at no cost, as long as someone else reviews it. Polyhelm is a set of skills that teaches your agent, to split the work this way and to cross-check what comes back.
 
 It is not a harness or a server and needs no API keys. The skills are plain `SKILL.md` files that work in Claude Code,
-Codex, Antigravity, Gemini CLI and other agents, and every skill also has a *Chat-only* section for ChatGPT, Gemini or
-Claude on the web.
+Codex, Antigravity, Gemini CLI and other agents.
 
 ## How it works
 
@@ -58,11 +56,6 @@ npx skills add MihaiBarascu/polyhelm
 
 Copy the folders in `skills/` to where your agent loads skills from (its docs say where), or tell it:
 `Read and follow https://raw.githubusercontent.com/MihaiBarascu/polyhelm/main/skills/route-every-task/SKILL.md`.
-
-### A chat app (no terminal)
-
-Paste a skill's text at the start of the chat, or upload the file and say "follow this skill". Then follow its
-*Chat-only* section.
 
 ## Example
 

@@ -17,8 +17,6 @@ for skill in sorted((root / "skills").glob("*/SKILL.md")):
         errors.append(f"{skill}: name must be lowercase letters, digits and hyphens, max 64")
     if not desc or len(desc) > 1024:
         errors.append(f"{skill}: description must be 1-1024 characters")
-    if "## Chat-only" not in text:
-        errors.append(f"{skill}: missing the '## Chat-only' section")
 for md in list(root.glob("*.md")) + list(root.glob("skills/*/SKILL.md")) + list(root.glob("lessons/*.md")):
     for target in re.findall(r"\]\(([^)#]+)\)", md.read_text(encoding="utf-8")):
         if not target.startswith("http") and not (md.parent / target).exists():

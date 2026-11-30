@@ -4,6 +4,7 @@
 
 - Add hypothesis lesson card on dual-provider diff review catching a state-mutation bug missed by a single reviewer.
 - CONTRIBUTING defines clear evidence.
+- Removed the untested Chat-only sections; the chat-app knowledge stays in `chat-apps-full-power`.
 
 ## 0.1.0 (2026-11-30)
 

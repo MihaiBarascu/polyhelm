@@ -40,8 +40,3 @@ design decisions, hard logic and reviews. So they write and someone else checks.
 - Some CLIs refuse to read outside their workspace (and some do not): put every input the worker needs inside the
   workspace, and keep anything private out of it.
 - A free model may stall or return nothing: the time limit is not optional, and an empty answer is a failure, not a pass.
-
-## Chat-only
-
-Paste one piece per chat with the file contents it needs, ask for a complete file plus a test, paste the results into
-another provider's chat for review, then apply and run the tests yourself.

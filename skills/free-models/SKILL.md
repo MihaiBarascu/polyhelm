@@ -39,8 +39,3 @@ open-ended judgement. Use them on purpose, with guardrails, and have someone str
 3. One workspace per batch; workers never commit; the lead reads every diff, hardest at deleted tests.
 4. Free tiers may train on prompts: no secrets, credentials, or client data.
 5. A model from another provider reviews the combined diff before merge (see the Polyhelm skill `free-workers-paid-review`).
-
-## Chat-only
-
-Use a free chat plan for bounded text work: paste the exact input, ask for the complete output plus what it was unsure
-of, and check the result in a second chat from another provider.

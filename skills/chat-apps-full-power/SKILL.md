@@ -39,8 +39,8 @@ They do little on their own unless you **switch on their features** and give eac
 
 **Check the terms first.** Many chat services' terms prohibit automated access or programmatic extraction of output.
 Let an agent drive a chat app only on your own account, only where its terms allow it, never at scale and never to
-resell output. Otherwise, or when unsure, use the Chat-only steps: you submit and copy, the agent prepares the files
-and reads what you paste.
+resell output. Otherwise, or when unsure, you submit and copy by hand; the agent prepares the files and reads what you
+paste.
 
 Where it is allowed, the agent can use your already-signed-in browser:
 
@@ -57,9 +57,4 @@ Where it is allowed, the agent can use your already-signed-in browser:
 - **Only one agent drives the browser at a time.** Two agents on the same browser fight over tabs, whichever tool each
   one uses.
 - Never let an agent type passwords; sign in yourself. Check each service's terms before automating it; when in doubt,
-  use the chat-only steps below.
-
-## Chat-only
-
-Open one tab per app type you have, give each its part of the task with the same brief, use the features above, then
-paste the answers into your main chat and ask what two of them agree on.
+  submit and copy by hand.

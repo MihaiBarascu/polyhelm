@@ -27,8 +27,3 @@ Models are often right about *where* to look and wrong about *why*.
   finalist → apply what two of three agree on.
 - **Name check:** before adopting a name, a product or a claim about the market, have one model propose and another
   look for collisions, then verify the survivors yourself (package registry, code host, a web search).
-
-## Chat-only
-
-Paste the same question with the same context into two chats from different providers, then paste both answers into a
-third and ask: "where do they agree, where do they disagree, and what would settle each disagreement?"

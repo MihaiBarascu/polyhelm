@@ -26,8 +26,3 @@ rounds so the score means something.
 
 - Visual models praise and punish layout well but miss root causes in code; do not let them write the fix unchecked.
 - Large uploads can fail on capacity: split the sheets and ask the model to name the last page it saw.
-
-## Chat-only
-
-Upload the contact sheets and the saved rubric prompt to the visual model yourself, paste its blockers into a second
-chat for a check, and keep the scores in a small table between rounds.
