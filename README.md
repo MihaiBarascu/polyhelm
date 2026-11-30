@@ -6,7 +6,7 @@
 
 Most people pick one assistant and ask it everything, while paying for chat apps they barely use and ignoring free models that could do half the work. But a visual model judges a screenshot better than it finds a
 root cause. A search-grounded model checks a fact better than it writes code. A free model can make a small, tested fix
-at no cost, as long as someone else reviews it. Polyhelm is a set of skills that teaches your agent, to split the work this way and to cross-check what comes back.
+at no cost, as long as someone else reviews it. Polyhelm is a set of skills that teaches your agent to split the work this way and to cross-check what comes back.
 
 It is not a harness or a server and needs no API keys. The skills are plain `SKILL.md` files that work in Claude Code,
 Codex, Antigravity, Gemini CLI and other agents.
