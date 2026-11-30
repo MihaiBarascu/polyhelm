@@ -4,7 +4,7 @@
 
 **Use every AI model you already have, each for what it is best at, and let a different model check the result.**
 
-Most people pick one assistant and ask it everything. But a visual model judges a screenshot better than it finds a
+Most people pick one assistant and ask it everything, while paying for chat apps they barely use and ignoring free models that could do half the work. But a visual model judges a screenshot better than it finds a
 root cause. A search-grounded model checks a fact better than it writes code. A free model can make a small, tested fix
 at no cost, as long as someone else reviews it. Polyhelm is a set of skills that teaches your agent, or you in a chat
 window, to split the work this way and to cross-check what comes back.
@@ -64,6 +64,8 @@ Paste a skill's text at the start of the chat, or upload the file and say "follo
 | [`free-workers-paid-review`](skills/free-workers-paid-review/SKILL.md) | you want code from free models without trusting it blindly |
 | [`second-opinion`](skills/second-opinion/SKILL.md) | a finding, fact, patch or piece of copy matters enough to check |
 | [`visual-rescore`](skills/visual-rescore/SKILL.md) | you are improving how something looks and want a score that moves |
+| [`chat-apps-full-power`](skills/chat-apps-full-power/SKILL.md) | a chat app (Gemini, ChatGPT, Perplexity, Grok…) would do part of the job better: uploads, deep research, canvas, an agent driving your browser |
+| [`free-models`](skills/free-models/SKILL.md) | bounded work could run on free models, or your paid quota is running out |
 
 Also: [`snapshots/`](snapshots/2026-11.md) lists today's models per tier, and [`lessons/`](lessons/) holds the
 evidence behind the skills.

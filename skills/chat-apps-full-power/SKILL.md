@@ -1,0 +1,48 @@
+---
+name: chat-apps-full-power
+description: Get the most out of the chat apps the user already pays for or uses free (Gemini, ChatGPT, Perplexity, Grok and similar) - which one to ask for what, which features to switch on (uploads, long context, canvas, deep research, thinking), and how an agent can drive them in the user's own browser. Use when a task needs visual critique, a long-context audit, sourced research, an independent review or a copy check that a chat app does better than the agent's own model.
+---
+
+# Chat apps at full power
+
+The chat apps on your subscriptions are often stronger than the model your agent runs on, and some of them are free.
+They do little on their own unless you **switch on their features** and give each one the job it is best at.
+
+## Who to ask for what (tiers; today's names in `snapshots/`)
+
+| App type | Best at | Weak at | Switch on |
+|---|---|---|---|
+| Long-context multimodal (Gemini-class) | judging screenshots and video with timestamps, persona walks ("act as a florist"), scoring against a rubric, first-pass audit of a large code bundle | root causes, facts without sources, its own patches | the strongest model and highest thinking level in the picker; file uploads; canvas for long patches or copy; deep research for questions needing many sources |
+| Independent reasoner (ChatGPT-class) | second audit of a plan or a pasted patch, "what did the other model miss", spotting missing safeguards | long answers can drop; free plans limit uploads | thinking mode; paste text when uploads are capped |
+| Sourced researcher (Perplexity-class) | standards, prices, competitors, checking other models' claims with links | taste, code, undocumented behaviour | the strongest unlocked model; ask for sources on every claim |
+| Blunt critic (Grok-class) | "does this read human?", tone checks on live public pages, tie-break votes | proposes copy that breaks facts | give it the live URL; always filter its rewrites through another model |
+
+## Getting the most out of each
+
+- **Uploads and long context:** send code as one text bundle with `=====path=====` headers and line numbers, and ask for
+  `path:line` citations. Send screenshots at phone and desktop width, and short videos for flow critique. If a bundle may
+  be truncated, ask the model to name the last file it saw and treat findings past it as unverified.
+- **Copy in context:** judge headlines and buttons with a screenshot of the real page attached; bare strings miss layout
+  and tone.
+- **Deep research:** for market or standards questions; check its key claims with the sourced researcher.
+- **One chat per topic, named,** so context carries over between rounds. Copy answers with the app's Copy button into a
+  file, and check the file starts with the answer you expect.
+- Say in your report which model and thinking level you used.
+
+## Letting an agent drive the browser
+
+If your agent has a browser tool and the service's terms allow it, the agent can use your already-signed-in browser:
+
+- A DevTools-protocol browser tool (for example `chrome-devtools-mcp --autoConnect`) works better than one that types
+  key by key: it fills text fields in one step, uploads files by path, and reads the reply with a script instead of
+  dumping the whole page.
+- Some chat boxes ignore a programmatic fill (rich-text editors): click the box and type instead, then submit.
+- Upload tools often accept only files inside the agent's workspace: copy the files there first.
+- **Only one agent drives the browser at a time.** Two agents on the same browser fight over tabs.
+- Never let an agent type passwords; sign in yourself. Check each service's terms before automating it; when in doubt,
+  use the chat-only steps below.
+
+## Chat-only
+
+Open one tab per app type you have, give each its part of the task with the same brief, use the features above, then
+paste the answers into your main chat and ask what two of them agree on.

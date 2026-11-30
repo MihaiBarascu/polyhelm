@@ -36,6 +36,9 @@ Check quotas first; skip any that are exhausted and note when they reset.
    second auditor, anyone's facts go to the researcher, runtime claims go to measurement. See `second-opinion`.
 5. Report which models did what and what each one contributed.
 
+For chat apps (uploads, deep research, an agent driving your browser) see `chat-apps-full-power`; for no-cost work
+see `free-models`.
+
 ## 3. Keep a record
 
 After a task where a routing choice clearly won or failed, write a lesson card (`lessons/TEMPLATE.md`). Change the tier
