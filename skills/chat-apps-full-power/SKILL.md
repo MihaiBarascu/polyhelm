@@ -13,7 +13,7 @@ They do little on their own unless you **switch on their features** and give eac
 
 | App type | Best at | Weak at | Switch on |
 |---|---|---|---|
-| Long-context multimodal (Gemini-class) | judging screenshots and video with timestamps, persona walks ("act as a florist"), scoring against a rubric, first-pass audit of a large code bundle | root causes, facts without sources, its own patches | the strongest model and highest thinking level in the picker; file uploads; canvas for long patches or copy; deep research for questions needing many sources |
+| Long-context multimodal (Gemini-class) | judging screenshots and video with timestamps, persona walks ("act as a first-time customer"), scoring against a rubric, first-pass audit of a large code bundle | root causes, facts without sources, its own patches | the strongest model and highest thinking level in the picker; file uploads; canvas for long patches or copy; deep research for questions needing many sources |
 | Independent reasoner (ChatGPT-class) | second audit of a plan or a pasted patch, "what did the other model miss", spotting missing safeguards | long answers can drop; free plans limit uploads | thinking mode; paste text when uploads are capped |
 | Sourced researcher (Perplexity-class) | standards, prices, competitors, checking other models' claims with links | taste, code, undocumented behaviour | the strongest unlocked model; ask for sources on every claim |
 | Blunt critic (Grok-class) | "does this read human?", tone checks on live public pages, tie-break votes | proposes copy that breaks facts | give it the live URL; always filter its rewrites through another model |
