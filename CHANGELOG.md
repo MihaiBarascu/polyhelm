@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.2.0 (2026-11-30)
 
 - New skill `share-skills-across-agents`, with a tested install script that links one skills repository into every agent.
 - Add hypothesis lesson card on dual-provider diff review catching a state-mutation bug missed by a single reviewer.
