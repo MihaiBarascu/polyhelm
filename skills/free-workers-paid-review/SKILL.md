@@ -1,0 +1,34 @@
+---
+name: free-workers-paid-review
+description: Have free coding models implement bounded changes in parallel on disjoint files, then have a stronger model from a different provider review the diff before anything is merged. Use when a change splits into independent pieces and you want low cost without trusting free output blindly.
+---
+
+# Free workers, paid review
+
+Free models are good at bounded work that has a test, and they can run commands in the repo at no cost. They are bad at
+design decisions, hard logic and reviews. So they write and someone else checks.
+
+## Steps
+
+1. **Split** the change into pieces that touch **strictly different files**. If two pieces need the same file, give
+   them to one worker.
+2. **One isolated workspace** (a git worktree or branch) for the batch. Workers do not commit; the lead does.
+3. **Brief each worker** with: the files it owns, the behaviour wanted, the test to add or update, the check command to
+   run, and "answer from the repo only, no web". Wrap each run in a time limit (e.g. 10 minutes) and low CPU priority.
+4. **Run workers in parallel.** While they run, the lead does something else (research, scoring).
+5. **Lead reads every diff.** Look hardest at deleted tests and deleted helpers: a free model may remove a test that
+   guarded a rule.
+6. **Run the checks** yourself: type check, lint, the touched tests. Before release, the full suite and the build.
+7. **Cross-provider review** of the combined diff by a model from a different provider than the workers. Fix real
+   findings, then merge.
+
+## Known limits
+
+- Free models rotate and may train on your prompts; do not send secrets or private client data.
+- A worker that sees no files outside its workspace cannot read `/tmp` or your home: put inputs inside the workspace.
+- A free model may stall or return nothing: the time limit is not optional, and an empty answer is a failure, not a pass.
+
+## Chat-only
+
+Paste one piece per chat with the file contents it needs, ask for a complete file plus a test, paste the results into
+another provider's chat for review, then apply and run the tests yourself.
