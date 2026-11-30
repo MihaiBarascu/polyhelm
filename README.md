@@ -75,6 +75,7 @@ Copy the folders in `skills/` to where your agent loads skills from (its docs sa
 | [`visual-rescore`](skills/visual-rescore/SKILL.md) | you are improving how something looks and want a score that moves |
 | [`chat-apps-full-power`](skills/chat-apps-full-power/SKILL.md) | a chat app (Gemini, ChatGPT, Perplexity, Grok…) would do part of the job better: uploads, deep research, canvas, an agent driving your browser |
 | [`free-models`](skills/free-models/SKILL.md) | bounded work could run on free models, or your paid quota is running out |
+| [`share-skills-across-agents`](skills/share-skills-across-agents/SKILL.md) | you run several coding agents and want one copy of your own skills for all of them |
 
 Also: [`snapshots/`](snapshots/2026-11.md) lists today's models per tier, and [`lessons/`](lessons/) holds the
 evidence behind the skills.

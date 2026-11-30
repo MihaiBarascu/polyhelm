@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- New skill `share-skills-across-agents`, with a tested install script that links one skills repository into every agent.
 - Add hypothesis lesson card on dual-provider diff review catching a state-mutation bug missed by a single reviewer.
 - CONTRIBUTING defines clear evidence.
 - Removed the untested Chat-only sections; the chat-app knowledge stays in `chat-apps-full-power`.
