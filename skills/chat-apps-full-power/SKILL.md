@@ -38,7 +38,13 @@ If your agent has a browser tool and the service's terms allow it, the agent can
   dumping the whole page.
 - Some chat boxes ignore a programmatic fill (rich-text editors): click the box and type instead, then submit.
 - Upload tools often accept only files inside the agent's workspace: copy the files there first.
-- **Only one agent drives the browser at a time.** Two agents on the same browser fight over tabs.
+- **A browser extension for your agent** (for example Claude in Chrome) is the other route and needs no remote
+  debugging setup. It works in its own tab group in your browser. Its limits, seen in practice: typing long text key
+  by key can drop characters, so set the field's value in one step (a form-fill action) and read it back before sending.
+  Some sites' save or submit buttons do not react to it, so press those yourself. Site permissions are granted per site
+  in the extension. Use it when the DevTools route is not set up or is down.
+- **Only one agent drives the browser at a time.** Two agents on the same browser fight over tabs, whichever tool each
+  one uses.
 - Never let an agent type passwords; sign in yourself. Check each service's terms before automating it; when in doubt,
   use the chat-only steps below.
 
