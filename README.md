@@ -102,7 +102,7 @@ Free models in coding CLIs can make small, tested changes at no cost; a stronger
 them. Current free model names rotate, so pick one from the tool's own list:
 
 ```
-opencode models                    # list models; the free ones are marked
+opencode models | grep free       # free models end in -free
 opencode run -m opencode/<free-model> "Fix X in src/y.ts, add a test, run it. Answer from the repo only, no web."
 cline --json -m <free-model> "…"   # pass a free model explicitly: with no credit, the paid default fails
 copilot --model auto -p "Find unused exports in this repo; list file:line and the search you ran."
