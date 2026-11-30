@@ -19,11 +19,15 @@ design decisions, hard logic and reviews. So they write and someone else checks.
 3. **Brief each worker** with: the files it owns, the behaviour wanted, the test to add or update, the check command to
    run, and "answer from the repo only, no web". Wrap each run in a time limit (e.g. 10 minutes) and low CPU priority.
 4. **Run workers in parallel.** While they run, the lead does something else (research, scoring).
-5. **Lead reads every diff.** Look hardest at deleted tests and deleted helpers: a free model may remove a test that
-   guarded a rule.
+5. **Lead reads every diff and `git status`.** Look hardest at deleted tests, deleted helpers, and untracked scratch files
+   left behind when a worker hits its time limit: a free model may remove a test that guarded a rule or leave broken debug
+   files in the tree.
 6. **Run the checks** yourself: type check, lint, the touched tests. Before release, the full suite and the build.
-7. **Cross-provider review** of the combined diff by a model from a different provider than the workers. Fix real
-   findings, then merge.
+7. **Cross-provider review** of the combined diff by a model from a different provider than the workers. On stateful logic,
+   CSS layout interactions, or security-sensitive diffs, run **two independent paid reviewers from different providers** in
+   parallel (each restricted to read-only tools pointing at the diff file): in two comparable runs, the second reviewer
+   caught 3 real P2 bugs (state mutation before early return, wrong CSS selector target, cramped container query) that the
+   first reviewer missed. Fix real findings, then merge.
 
 ## Running CLIs unattended
 

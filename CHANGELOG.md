@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Promote dual-provider paid diff review and untracked-file checks into `free-workers-paid-review` after 2 comparable runs caught 3 P2 bugs missed by a single reviewer.
 - README shows how to connect an agent to your browser's chat apps and how to run free models.
 
 ## 0.2.0 (2026-11-30)
