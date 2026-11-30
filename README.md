@@ -57,6 +57,60 @@ npx skills add MihaiBarascu/polyhelm
 Copy the folders in `skills/` to where your agent loads skills from (its docs say where), or tell it:
 `Read and follow https://raw.githubusercontent.com/MihaiBarascu/polyhelm/main/skills/route-every-task/SKILL.md`.
 
+## Use the chat apps you already pay for, from your agent
+
+Your agent can ask Gemini, ChatGPT, Perplexity or Grok directly in **your own signed-in browser**. That way you get
+features its own model lacks: uploads with a 1M-token context, deep research with sources, canvas, and a second model
+from another provider. We do it with the DevTools MCP server, which attaches to the Chrome you are already using.
+
+1. In Chrome, open `chrome://inspect/#remote-debugging` and switch remote debugging on.
+2. Add the server to your agent, then restart the agent:
+
+   **Claude Code**
+   ```
+   claude mcp add -s user chrome-devtools -- npx chrome-devtools-mcp@latest --autoConnect
+   ```
+
+   **Antigravity (agy)**: in `~/.gemini/config/mcp_config.json`
+   ```json
+   { "mcpServers": { "chrome-devtools": { "command": "npx", "args": ["-y", "chrome-devtools-mcp@latest", "--autoConnect"] } } }
+   ```
+
+   **Codex**: in `~/.codex/config.toml`
+   ```toml
+   [mcp_servers.chrome-devtools]
+   command = "npx"
+   args = ["-y", "chrome-devtools-mcp@latest", "--autoConnect"]
+   ```
+3. Ask, for example: *"Upload these screenshots to Gemini with the strongest model and thinking on, score them against
+   this rubric, and bring back the top three blockers. Then check its factual claims in Perplexity."*
+
+Rules we learned the hard way:
+- **One agent drives the browser at a time.** Agents on the same browser fight over tabs.
+- Text fields are filled in one step; rich-text boxes that ignore it are clicked and typed into. Uploads must come from
+  inside the agent's workspace.
+- A browser extension for your agent (such as Claude in Chrome) is the fallback. It types key by key and can drop
+  characters, so fill long text in one step and read it back.
+- You sign in, never the agent. **Check each service's terms first**: many forbid automated access, so use this only
+  on your own account, where allowed, never at scale. Otherwise submit and copy by hand.
+
+What each app is best at, and which features to switch on: [`chat-apps-full-power`](skills/chat-apps-full-power/SKILL.md).
+
+## Put free models to work
+
+Free models in coding CLIs can make small, tested changes at no cost; a stronger model from another provider reviews
+them. Current free model names rotate, so pick one from the tool's own list:
+
+```
+opencode models                    # list models; the free ones are marked
+opencode run -m opencode/<free-model> "Fix X in src/y.ts, add a test, run it. Answer from the repo only, no web."
+cline --json -m <free-model> "…"   # pass a free model explicitly: with no credit, the paid default fails
+copilot --model auto -p "Find unused exports in this repo; list file:line and the search you ran."
+```
+
+Always use a time limit, a separate worktree, and a review before merge:
+[`free-models`](skills/free-models/SKILL.md), [`free-workers-paid-review`](skills/free-workers-paid-review/SKILL.md).
+
 ## Example
 
 > "Make the pricing page clearer." The lead asks the visual reviewer to score phone and desktop screenshots against a

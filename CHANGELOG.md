@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- README shows how to connect an agent to your browser's chat apps and how to run free models.
+
 ## 0.2.0 (2026-11-30)
 
 - New skill `share-skills-across-agents`, with a tested install script that links one skills repository into every agent.
