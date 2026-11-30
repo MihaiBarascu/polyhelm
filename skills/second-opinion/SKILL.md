@@ -1,6 +1,7 @@
 ---
 name: second-opinion
 description: Check important findings, facts, patches and copy with a second, independent model before acting on them; facts go to a sourced researcher, code to a reviewer from another provider, runtime claims to measurement. Use when a decision costs real time or money, or when one model sounds sure.
+license: MIT
 ---
 
 # Second opinion

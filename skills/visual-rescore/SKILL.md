@@ -1,6 +1,7 @@
 ---
 name: visual-rescore
 description: Improve how a site or app looks in measured rounds - capture screenshots at phone and desktop width, have a long-context visual model score them against a fixed rubric, fix the top problems surgically, release, capture again and rescore. Use for design passes where taste alone would loop forever.
+license: MIT
 ---
 
 # Visual rescore loop
@@ -10,7 +11,7 @@ rounds so the score means something.
 
 ## Steps
 
-1. **Fix the benchmark:** a small set of pages (about 9) that represent the product, each at phone (390 px) and desktop
+1. **Fix the benchmark:** a small set of pages that represent the product (we used 9), each at phone (390 px) and desktop
    (1440 px), light and dark theme if both exist. Put them on contact sheets so one upload covers many pages.
 2. **Fix the rubric:** e.g. first impression, hierarchy, trust, clarity of the next action, phone usability, each 0-10,
    plus "top 3 blockers". Save the prompt and reuse it word for word.

@@ -4,4 +4,5 @@
 
 - First release: `route-every-task`, `free-workers-paid-review`, `second-opinion`, `visual-rescore`, `chat-apps-full-power`, `free-models`.
 - Plugin manifests for Claude Code, Codex, Antigravity and Gemini CLI.
-- Three lesson cards from November 2026 runs.
+- Eight lesson cards from November 2026 runs, each with its number of runs.
+- Install with `npx skills add`, plus a worked example in the README.

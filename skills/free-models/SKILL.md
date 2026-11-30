@@ -1,6 +1,7 @@
 ---
 name: free-models
 description: Find and use free AI models for real work - free models inside coding CLIs (OpenCode, Cline and similar), free tiers of chat apps, and included quotas (Copilot, Antigravity) - with the jobs they do well, the jobs they fail, and the guardrails that make them safe to use. Use when bounded work could run at no cost, or when the paid quota is running out.
+license: MIT
 ---
 
 # Free models that do real work
@@ -20,7 +21,8 @@ open-ended judgement. Use them on purpose, with guardrails, and have someone str
 
 - A bounded fix with a test, in its own workspace: change, add the test, run it and the type check, report.
 - Mechanical changes across many files: removing dead exports a hunt has found, renaming, updating strings.
-- Repo-wide hunts with search (dead code, missed callers) when the tool can run commands.
+- Repo-wide hunts with search (dead code, missed callers) when the tool can run commands. Then: the lead spot-checks
+  a sample of the findings, and a free coder deletes the confirmed ones and runs the checks.
 
 ## What they fail at
 
@@ -30,11 +32,13 @@ open-ended judgement. Use them on purpose, with guardrails, and have someone str
 
 ## Guardrails
 
+0. Pass the free model explicitly: with no paid credit, a CLI's paid default model just fails. Some CLIs run
+   in an auto-approve mode, so give them their own workspace.
 1. A time limit on every run (for example 10 minutes) and low CPU priority; an empty answer is a failure, not a pass.
 2. Say "answer from the repo only, no web" and put every input inside the workspace.
 3. One workspace per batch; workers never commit; the lead reads every diff, hardest at deleted tests.
 4. Free tiers may train on prompts: no secrets, credentials, or client data.
-5. A model from another provider reviews the combined diff before merge (see `free-workers-paid-review`).
+5. A model from another provider reviews the combined diff before merge (see the Polyhelm skill `free-workers-paid-review`).
 
 ## Chat-only
 

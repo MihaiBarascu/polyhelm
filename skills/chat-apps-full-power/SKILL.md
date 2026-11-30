@@ -1,6 +1,7 @@
 ---
 name: chat-apps-full-power
 description: Get the most out of the chat apps the user already pays for or uses free (Gemini, ChatGPT, Perplexity, Grok and similar) - which one to ask for what, which features to switch on (uploads, long context, canvas, deep research, thinking), and how an agent can drive them in the user's own browser. Use when a task needs visual critique, a long-context audit, sourced research, an independent review or a copy check that a chat app does better than the agent's own model.
+license: MIT
 ---
 
 # Chat apps at full power
@@ -8,7 +9,7 @@ description: Get the most out of the chat apps the user already pays for or uses
 The chat apps on your subscriptions are often stronger than the model your agent runs on, and some of them are free.
 They do little on their own unless you **switch on their features** and give each one the job it is best at.
 
-## Who to ask for what (tiers; today's names in `snapshots/`)
+## Who to ask for what (tiers; today's names are in the Polyhelm snapshots, https://github.com/MihaiBarascu/polyhelm/tree/main/snapshots)
 
 | App type | Best at | Weak at | Switch on |
 |---|---|---|---|
@@ -22,20 +23,30 @@ They do little on their own unless you **switch on their features** and give eac
 - **Uploads and long context:** send code as one text bundle with `=====path=====` headers and line numbers, and ask for
   `path:line` citations. Send screenshots at phone and desktop width, and short videos for flow critique. If a bundle may
   be truncated, ask the model to name the last file it saw and treat findings past it as unverified.
+- **Canvas** (or the app's document mode): for patches across several files and long rewrites, so the answer is not
+  cut off.
+- **Video:** a long-context model can critique a short screen recording with timestamps (pacing, captions, unclear
+  steps).
+- **Dropped answers:** long answers on free plans sometimes stop with a connection error; ask again once.
 - **Copy in context:** judge headlines and buttons with a screenshot of the real page attached; bare strings miss layout
   and tone.
 - **Deep research:** for market or standards questions; check its key claims with the sourced researcher.
 - **One chat per topic, named,** so context carries over between rounds. Copy answers with the app's Copy button into a
-  file, and check the file starts with the answer you expect.
+  file, and check the file starts with the answer you expect: another session may share the clipboard.
 - Say in your report which model and thinking level you used.
 
 ## Letting an agent drive the browser
 
-If your agent has a browser tool and the service's terms allow it, the agent can use your already-signed-in browser:
+**Check the terms first.** Many chat services' terms prohibit automated access or programmatic extraction of output.
+Let an agent drive a chat app only on your own account, only where its terms allow it, never at scale and never to
+resell output. Otherwise, or when unsure, use the Chat-only steps: you submit and copy, the agent prepares the files
+and reads what you paste.
+
+Where it is allowed, the agent can use your already-signed-in browser:
 
 - A DevTools-protocol browser tool (for example `chrome-devtools-mcp --autoConnect`) works better than one that types
-  key by key: it fills text fields in one step, uploads files by path, and reads the reply with a script instead of
-  dumping the whole page.
+  key by key: it fills text fields in one step and uploads files by path. It needs the browser's remote debugging
+  switched on, and the agent picks up a newly added tool only after it restarts.
 - Some chat boxes ignore a programmatic fill (rich-text editors): click the box and type instead, then submit.
 - Upload tools often accept only files inside the agent's workspace: copy the files there first.
 - **A browser extension for your agent** (for example Claude in Chrome) is the other route and needs no remote

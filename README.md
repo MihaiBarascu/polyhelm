@@ -46,7 +46,15 @@ agy plugin install https://github.com/MihaiBarascu/polyhelm
 gemini extensions install https://github.com/MihaiBarascu/polyhelm
 ```
 
-### Codex, OpenCode, Copilot CLI and other agents
+Gemini CLI loads a short index of the skills and reads each one when it applies.
+
+### Any agent, with the skills CLI
+
+```
+npx skills add MihaiBarascu/polyhelm
+```
+
+### Codex, OpenCode, Copilot CLI and other agents, by hand
 
 Copy the folders in `skills/` to where your agent loads skills from (its docs say where), or tell it:
 `Read and follow https://raw.githubusercontent.com/MihaiBarascu/polyhelm/main/skills/route-every-task/SKILL.md`.
@@ -55,6 +63,14 @@ Copy the folders in `skills/` to where your agent loads skills from (its docs sa
 
 Paste a skill's text at the start of the chat, or upload the file and say "follow this skill". Then follow its
 *Chat-only* section.
+
+## Example
+
+> "Make the pricing page clearer." The lead asks the visual reviewer to score phone and desktop screenshots against a
+> fixed rubric and name the top three blockers. It sends the one factual blocker ("buyers want to see review dates")
+> to the sourced researcher, which confirms it with a source. Two free coders fix two blockers on separate files in
+> parallel and run the tests. A model from another provider reviews the diff and catches a missing translation. The lead
+> merges, releases, and the visual reviewer rescores: the number moves or the change is reverted.
 
 ## What's inside
 
@@ -74,8 +90,8 @@ evidence behind the skills.
 
 - **Tiers, not brand names.** Models change every few weeks; "a free coder" and "a sourced researcher" do not. Concrete
   names live in a dated snapshot.
-- **Evidence over habit.** A method enters a skill after it held up on real work, with a baseline and a number. One run
-  is a hypothesis.
+- **Evidence over habit.** Every method comes from real work on a product, and each lesson card says how many runs
+  back it. One run is a hypothesis; a method is promoted to a rule when comparable runs agree.
 - **The lead stays responsible.** Other models write and critique; the lead reads every diff and makes the call.
 - **Your data, your accounts.** Route only what you may share with each provider, and use each service within its terms.
 

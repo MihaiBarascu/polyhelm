@@ -1,6 +1,7 @@
 ---
 name: free-workers-paid-review
 description: Have free coding models implement bounded changes in parallel on disjoint files, then have a stronger model from a different provider review the diff before anything is merged. Use when a change splits into independent pieces and you want low cost without trusting free output blindly.
+license: MIT
 ---
 
 # Free workers, paid review
@@ -23,6 +24,15 @@ design decisions, hard logic and reviews. So they write and someone else checks.
 6. **Run the checks** yourself: type check, lint, the touched tests. Before release, the full suite and the build.
 7. **Cross-provider review** of the combined diff by a model from a different provider than the workers. Fix real
    findings, then merge.
+
+## Running CLIs unattended
+
+- CLIs that keep their state in your home folder ask for permission on every run from another folder. Point their
+  state variable (`HOME` for some, `CODEX_HOME` for Codex) at a folder inside the workspace seeded with only the
+  auth file and settings, and keep that folder out of git.
+- Read only the tail of a worker's output; verbose logs fill the lead's context for nothing.
+- Cancelling a run from a non-interactive shell does not prove the worker stopped. Record its process IDs, stop that
+  process tree, and check it is gone before retrying in the same workspace. Never run two writers in one workspace.
 
 ## Known limits
 
