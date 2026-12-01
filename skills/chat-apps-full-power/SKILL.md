@@ -50,6 +50,8 @@ Where it is allowed, the agent can use your already-signed-in browser:
   key by key: it fills text fields in one step and uploads files by path. It needs the browser's remote debugging
   switched on, and the agent picks up a newly added tool only after it restarts.
 - Some chat boxes ignore a programmatic fill (rich-text editors): click the box and type instead, then submit.
+- Uploading images can open a preview lightbox/dialog that swallows clicks on the Send button: close any open dialog before submitting.
+- Downscaled contact sheets can hide small 14 px lines from a visual model; cross-check "missing element" claims against the live page text with a second app.
 - Upload tools often accept only files inside the agent's workspace: copy the files there first.
 - **A browser extension for your agent** (for example Claude in Chrome) is the other route and needs no remote
   debugging setup. It works in its own tab group in your browser. Its limits, seen in practice: typing long text key
