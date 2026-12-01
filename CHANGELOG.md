@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Add Run 6 (19 total P2/P3 bugs across 6 comparable runs) to `lessons/2026-11-30-dual-provider-diff-review.md`.
 - Add Run 5 (6 P2/P3 bugs caught) to `lessons/2026-11-30-dual-provider-diff-review.md`, add hypothesis card `lessons/2026-12-01-ultrawide-bleed-and-sheet-scale.md`, and document lightbox-on-upload and downscaled-sheet blind spots in `chat-apps-full-power`.
 - Add bulk-copy factual fabrication limit to `free-workers-paid-review` and `free-models` (plus hypothesis card `2026-12-01-bulk-copy-fabrication.md`), and update `free-workers-paid-review` Step 7 to 4 comparable runs (12 P2 bugs caught by second reviewer).
 - Promote dual-provider paid diff review and untracked-file checks into `free-workers-paid-review` after 2 comparable runs caught 3 P2 bugs missed by a single reviewer.
