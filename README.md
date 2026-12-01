@@ -17,7 +17,7 @@ Codex, Antigravity, Gemini CLI and other agents.
    reviewer, second auditor, sourced researcher, free coder…) and gives each part of the task to the right tier.
 2. **Work in parallel.** Free coding models implement small pieces on separate files at the same time; the lead does
    research or scoring meanwhile.
-3. **Cross-check.** Code is reviewed by a model from another provider, facts by a model that cites sources, and runtime
+3. **Cross-check.** Code is reviewed by a model from another provider (two independent reviewers on risky logic, layout CSS or generated copy), facts by a model that cites sources, and runtime
    claims by running the code. Only what two independent sources agree on becomes work.
 4. **Measure.** Design changes go through a scoring loop with a fixed rubric, so you see a number move, not opinions.
 5. **Learn.** When a routing choice clearly wins or fails, a short lesson card records it. Skills change only when
@@ -108,7 +108,7 @@ cline --json -m <free-model> "…"   # pass a free model explicitly: with no cre
 copilot --model auto -p "Find unused exports in this repo; list file:line and the search you ran."
 ```
 
-Always use a time limit, a separate worktree, and a review before merge:
+Always use a time limit, a separate worktree, and a review before merge — and remember that passing tests check structure, not facts, so generated copy still needs a factual check against its source:
 [`free-models`](skills/free-models/SKILL.md), [`free-workers-paid-review`](skills/free-workers-paid-review/SKILL.md).
 
 ## Example
