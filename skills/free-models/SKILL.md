@@ -33,10 +33,10 @@ open-ended judgement. Use them on purpose, with guardrails, and have someone str
 
 ## Guardrails
 
-0. Pass the free model explicitly: with no paid credit, a CLI's paid default model just fails. Some CLIs run
+1. Pass the free model explicitly: with no paid credit, a CLI's paid default model just fails. Some CLIs run
    in an auto-approve mode, so give them their own workspace.
-1. A time limit on every run (for example 10 minutes) and low CPU priority; an empty answer is a failure, not a pass.
-2. Say "answer from the repo only, no web" and put every input inside the workspace.
-3. One workspace per batch; workers never commit; the lead reads every diff, hardest at deleted tests.
-4. Free tiers may train on prompts: no secrets, credentials, or client data.
-5. A model from another provider reviews the combined diff before merge (see the Polyhelm skill `free-workers-paid-review`).
+2. A time limit on every run (for example 10 minutes) and low CPU priority; an empty answer is a failure, not a pass.
+3. Say "answer from the repo only, no web" and put every input inside the workspace.
+4. One workspace per batch; workers never commit; the lead reads every diff, hardest at deleted tests.
+5. Free tiers may train on prompts: no secrets, credentials, or client data.
+6. A model from another provider reviews the combined diff before merge (see the Polyhelm skill `free-workers-paid-review`).

@@ -17,9 +17,9 @@ Codex, Antigravity, Gemini CLI and other agents.
    reviewer, second auditor, sourced researcher, free coder…) and gives each part of the task to the right tier.
 2. **Work in parallel.** Free coding models implement small pieces on separate files at the same time; the lead does
    research or scoring meanwhile.
-3. **Cross-check.** Code is reviewed by a model from another provider (two independent reviewers on risky logic, layout CSS or generated copy), facts by a model that cites sources, and runtime
-   claims by running the code. Only what two independent sources agree on becomes work.
-4. **Measure.** Design changes go through a scoring loop with a fixed rubric, so you see a number move, not opinions.
+3. **Cross-check.** Code is reviewed by a model from another provider (two independent reviewers on risky logic, layout CSS, generated copy, or security-sensitive code), facts by a model that cites sources, and runtime
+   claims by running the code. A finding from one model is a lead; it becomes work once a second source confirms it — another model, a cited source, or a test.
+4. **Measure.** Design changes go through a scoring loop with a fixed rubric, so progress is a score against a fixed rubric, not an argument repeated every round.
 5. **Learn.** When a routing choice clearly wins or fails, a short lesson card records it. Skills change only when
    comparable runs agree.
 
@@ -52,15 +52,16 @@ Gemini CLI loads a short index of the skills and reads each one when it applies.
 npx skills add MihaiBarascu/polyhelm
 ```
 
-### Codex, OpenCode, Copilot CLI and other agents, by hand
+### OpenCode, Copilot CLI and other agents, by hand
 
 Copy the folders in `skills/` to where your agent loads skills from (its docs say where), or tell it:
 `Read and follow https://raw.githubusercontent.com/MihaiBarascu/polyhelm/main/skills/route-every-task/SKILL.md`.
+(Codex also has a plugin manifest at `.codex-plugin/plugin.json`.)
 
 ## Use the chat apps you already pay for, from your agent
 
 Your agent can ask Gemini, ChatGPT, Perplexity or Grok directly in **your own signed-in browser**. That way you get
-features its own model lacks: uploads with a 1M-token context, deep research with sources, canvas, and a second model
+features its own model lacks: uploads (Gemini takes up to 1M tokens), deep research with sources, canvas, and a second model
 from another provider. We do it with the DevTools MCP server, which attaches to the Chrome you are already using.
 
 1. In Chrome, open `chrome://inspect/#remote-debugging` and switch remote debugging on.
@@ -68,7 +69,7 @@ from another provider. We do it with the DevTools MCP server, which attaches to 
 
    **Claude Code**
    ```
-   claude mcp add -s user chrome-devtools -- npx chrome-devtools-mcp@latest --autoConnect
+   claude mcp add -s user chrome-devtools -- npx -y chrome-devtools-mcp@latest --autoConnect
    ```
 
    **Antigravity (agy)**: in `~/.gemini/config/mcp_config.json`
@@ -117,7 +118,7 @@ Always use a time limit, a separate worktree, and a review before merge — and 
 > fixed rubric and name the top three blockers. It sends the one factual blocker ("buyers want to see review dates")
 > to the sourced researcher, which confirms it with a source. Two free coders fix two blockers on separate files in
 > parallel and run the tests. A model from another provider reviews the diff and catches a missing translation. The lead
-> merges, releases, and the visual reviewer rescores: the number moves or the change is reverted.
+> the visual reviewer rescores with the same rubric to see whether the number moved.
 
 ## What's inside
 
@@ -131,8 +132,8 @@ Always use a time limit, a separate worktree, and a review before merge — and 
 | [`free-models`](skills/free-models/SKILL.md) | bounded work could run on free models, or your paid quota is running out |
 | [`share-skills-across-agents`](skills/share-skills-across-agents/SKILL.md) | you run several coding agents and want one copy of your own skills for all of them |
 
-Also: [`snapshots/`](snapshots/2026-11.md) lists today's models per tier, and [`lessons/`](lessons/) holds the
-evidence behind the skills.
+Also: [`snapshots/`](snapshots/) lists dated model names per tier, and [`lessons/`](lessons/) holds the
+evidence for the measured claims (other observations are marked as single observations).
 
 ## Philosophy
 

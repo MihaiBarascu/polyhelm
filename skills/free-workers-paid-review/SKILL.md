@@ -13,7 +13,7 @@ design decisions, hard logic and reviews. So they write and someone else checks.
 
 1. **Split** the change into pieces that touch **strictly different files**. If two pieces need the same file, give
    them to one worker.
-2. **One separate workspace** (a git worktree or branch) for the batch, so the work is easy to review and throw away.
+2. **One separate workspace** (a git worktree) for the batch, so the work is easy to review and throw away.
    It is not a sandbox: a CLI agent can still read your home folder unless its tool restricts it. Workers do not
    commit; the lead does.
 3. **Brief each worker** with: the files it owns, the behaviour wanted, the test to add or update, the check command to
@@ -27,7 +27,7 @@ design decisions, hard logic and reviews. So they write and someone else checks.
    CSS layout interactions, copy generated from data, or security-sensitive diffs, run **two independent paid reviewers from different providers** in
    parallel (each restricted to read-only tools pointing at the diff file): in four comparable runs, the second reviewer
    caught 12 real P2 bugs the first missed, at least one in every run (state mutation before an early return, wrong CSS selector
-   targets, a cramped container query, duplicated DOM). Fix real findings, then merge.
+   targets, a cramped container query, CSS specificity clashes, wrong mobile order, dead attributes). Fix real findings, then merge.
 
 ## Running CLIs unattended
 

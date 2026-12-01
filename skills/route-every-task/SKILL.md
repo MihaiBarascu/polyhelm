@@ -25,6 +25,7 @@ silently to a more expensive model. Today's concrete names per tier are in the P
 | Long-context visual reviewer | a Gemini-class chat with uploads | judging screenshots and video, persona walks, scoring, first-pass audits of large code bundles | facts that need sources, root causes |
 | Independent second auditor | a model from **another provider** than the lead | reviewing plans and patches, "what did the first model miss" | being the only source |
 | Sourced researcher | a search-grounded assistant (Perplexity-class) | standards, prices, competitors, verifying claims with links | taste, code |
+| Blunt critic | a chat model with a blunt style (Grok-class) | tone checks, "does this read human?", tie-break votes | writing copy that must stay factual |
 | Fast free coder | free models in a coding CLI (OpenCode, Cline…) | bounded fixes with a test, mechanical edits across files | design, hard logic, reviews, translations that need tone |
 | Repo hunter | a CLI agent with search over the repo | dead code, missed callers, stale strings | bulk edits |
 | Cheaper subagents | a smaller model of your own agent, each in its own worktree | parallel implementation slices, focused research | final review |
@@ -43,7 +44,7 @@ silently to a more expensive model. Today's concrete names per tier are in the P
 For chat apps (uploads, deep research, an agent driving your browser) see the Polyhelm skill `chat-apps-full-power`;
 for no-cost work, `free-models`.
 
-## 3. What we saw on real work (November 2026)
+## 3. What we saw on real work (November 2026, single observations unless backed by a lesson card)
 
 | Tier | Did well | Did badly | So use it for |
 |---|---|---|---|

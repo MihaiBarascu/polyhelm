@@ -4,4 +4,4 @@
 - Baseline: round 0 score before any change
 - Evidence: average 4.6 → 6.1 → 6.6 out of 10 over three rounds; four sites reached 7.0; runs: 3 rounds
 - Failure / limit: the scorer praises and punishes layout well but its proposed code fixes needed review
-- Status: confirmed (3 comparable rounds)
+- Status: hypothesis (1 project, 3 scoring rounds, single scorer)

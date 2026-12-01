@@ -6,10 +6,12 @@ license: MIT
 
 # Chat apps at full power
 
-The chat apps on your subscriptions are often stronger than the model your agent runs on, and some of them are free.
+The chat apps on your subscriptions have features your agent's model lacks (big uploads, deep research, a different provider), and some are free.
 They do little on their own unless you **switch on their features** and give each one the job it is best at.
 
-## Who to ask for what (tiers; today's names are in the Polyhelm snapshots, https://github.com/MihaiBarascu/polyhelm/tree/main/snapshots)
+## Who to ask for what
+
+Tiers below; dated model names are in the Polyhelm snapshots (https://github.com/MihaiBarascu/polyhelm/tree/main/snapshots).
 
 | App type | Best at | Weak at | Switch on |
 |---|---|---|---|
@@ -56,5 +58,4 @@ Where it is allowed, the agent can use your already-signed-in browser:
   in the extension. Use it when the DevTools route is not set up or is down.
 - **Only one agent drives the browser at a time.** Two agents on the same browser fight over tabs, whichever tool each
   one uses.
-- Never let an agent type passwords; sign in yourself. Check each service's terms before automating it; when in doubt,
-  submit and copy by hand.
+- Never let an agent type passwords; sign in yourself.

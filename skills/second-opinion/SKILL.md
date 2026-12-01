@@ -6,7 +6,7 @@ license: MIT
 
 # Second opinion
 
-Turn into work only what two independent sources agree on. A finding that one model names is a lead to verify, not a task.
+A finding from one model is a lead; it becomes work once a second source confirms it — another model, a cited source, or a test.
 Models are often right about *where* to look and wrong about *why*.
 
 ## Who checks whom
@@ -16,7 +16,7 @@ Models are often right about *where* to look and wrong about *why*.
 | any model's facts, numbers, "the standard says" | a sourced researcher, with links |
 | a visual / long-context model's code or patch | a reviewer from another provider, given the exact diff |
 | any claim about how code behaves at runtime | measurement: a test, a log, a request |
-| copy (headlines, buttons, emails) | the three-way vote below |
+| copy (headlines, buttons, emails) | facts: line by line against the source; tone: the three-way vote below |
 
 ## Patterns
 

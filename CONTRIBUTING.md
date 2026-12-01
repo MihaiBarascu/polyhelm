@@ -4,7 +4,7 @@ A method changes a skill only with **clear evidence**, which means all of:
 
 - a measured number (time, score, cost, tests passed, findings, runs), not an impression;
 - a stated baseline it is compared with;
-- a pointer to where it can be checked (a commit, a CI run, a log or report; it may stay private, but must exist);
+- a pointer to where it can be checked, when public (private repo commits/logs may be cited as private);
 - a setup another person could repeat.
 
 One model's claim, a taste call, or a single good run is never enough to change a skill.
