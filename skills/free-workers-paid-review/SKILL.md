@@ -24,10 +24,10 @@ design decisions, hard logic and reviews. So they write and someone else checks.
    files in the tree.
 6. **Run the checks** yourself: type check, lint, the touched tests. Before release, the full suite and the build.
 7. **Cross-provider review** of the combined diff by a model from a different provider than the workers. On stateful logic,
-   CSS layout interactions, or security-sensitive diffs, run **two independent paid reviewers from different providers** in
-   parallel (each restricted to read-only tools pointing at the diff file): in two comparable runs, the second reviewer
-   caught 3 real P2 bugs (state mutation before early return, wrong CSS selector target, cramped container query) that the
-   first reviewer missed. Fix real findings, then merge.
+   CSS layout interactions, copy generated from data, or security-sensitive diffs, run **two independent paid reviewers from different providers** in
+   parallel (each restricted to read-only tools pointing at the diff file): in four comparable runs, the second reviewer
+   caught 12 real P2 bugs the first missed, at least one in every run (state mutation before an early return, wrong CSS selector
+   targets, a cramped container query, duplicated DOM). Fix real findings, then merge.
 
 ## Running CLIs unattended
 
@@ -44,3 +44,4 @@ design decisions, hard logic and reviews. So they write and someone else checks.
 - Some CLIs refuse to read outside their workspace (and some do not): put every input the worker needs inside the
   workspace, and keep anything private out of it.
 - A free model may stall or return nothing: the time limit is not optional, and an empty answer is a failure, not a pass.
+- Passing tests do not check facts. In one bulk run a free model wrote 64 short headings from records that each held a positioning line; every test passed, yet 15 headings made claims the record contradicted or never stated ("electric" on a petrol fleet, "emergency care" on routine dentistry, "same-day", "with warranty"). Give the reviewer each generated line beside its source field and ask it to check every claim; in that run only one of the two reviewers caught them.

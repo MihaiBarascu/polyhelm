@@ -20,7 +20,7 @@ open-ended judgement. Use them on purpose, with guardrails, and have someone str
 ## What they do well (seen on real work)
 
 - A bounded fix with a test, in its own workspace: change, add the test, run it and the type check, report.
-- Mechanical changes across many files: removing dead exports a hunt has found, renaming, updating strings.
+- Mechanical changes across many files: removing dead exports a hunt has found, renaming, updating strings (mechanical edits, not new wording).
 - Repo-wide hunts with search (dead code, missed callers) when the tool can run commands. Then: the lead spot-checks
   a sample of the findings, and a free coder deletes the confirmed ones and runs the checks.
 
@@ -29,6 +29,7 @@ open-ended judgement. Use them on purpose, with guardrails, and have someone str
 - **Reviews:** empty answers, loops, or wandering off to the web instead of reading the diff.
 - Design decisions, hard logic, and translations that need tone (a chat app does those better).
 - Deleting things carefully: a free model may delete a test that guarded a rule along with the dead code.
+- Writing copy from data: in one bulk run, 15 of 64 generated headings added plausible claims their source record contradicted or never made, and all tests passed. New wording needs a fact check against the source.
 
 ## Guardrails
 
