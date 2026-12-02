@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Add Run 3 round 2 to `lessons/2026-12-02-pre-deploy-security-review.md`: an independent post-deploy verification found 0 regressions; two apparent regressions were a pre-existing bug (reproduced in the old image with the network off) and a test artifact (credentials in the URL made the browser load the UI framework twice).
 - `second-opinion` Known limits: a measurement can be wrong too (silent fallbacks, shared cache/lock in side-by-side runs), seen in runs 1 and 3 of `lessons/2026-12-02-pre-deploy-security-review.md`; run 1 round 2 recorded in that card.
 - Add Run 3 to `lessons/2026-12-02-pre-deploy-security-review.md`: a whole-stack A/B harness caught 2 regressions, two parallel reviewers (same provider with repo access, other provider with an isolated bundle) found plan and config issues, and measuring a reviewer's "suspected" item found a silent 14x SFTP slowdown.
 - Add Run 2 to `lessons/2026-12-02-pre-deploy-security-review.md` (with an A/B harness in place, the reviewers found 3/17 and 0/4 confirmed issues, all of them outside the tests), and note in `snapshots/2026-12.md` that `agy --mode plan -p` returns no review and that `gpt-6-luna` works on a ChatGPT-plan Codex.
