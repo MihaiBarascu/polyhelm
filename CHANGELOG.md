@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Add Run 2 to `lessons/2026-12-02-pre-deploy-security-review.md` (with an A/B harness in place, the reviewers found 3/17 and 0/4 confirmed issues, all of them outside the tests), and note in `snapshots/2026-12.md` that `agy --mode plan -p` returns no review and that `gpt-6-luna` works on a ChatGPT-plan Codex.
 - Add hypothesis card `lessons/2026-12-02-pre-deploy-security-review.md` (second provider found 7 real issues, 2 of them security bypasses, after the first found 1 new), a `Known limits` section in `second-opinion` (smoke-test reviewer CLIs; send untracked files; reproduce runtime claims), and `snapshots/2026-12.md` with working Codex/Antigravity review commands.
 - Add Runs 7 and 8 (26 total P2/P3 bugs across 8 comparable runs) to `lessons/2026-11-30-dual-provider-diff-review.md`.
 - Add Run 6 (19 total P2/P3 bugs across 6 comparable runs) to `lessons/2026-11-30-dual-provider-diff-review.md`.
