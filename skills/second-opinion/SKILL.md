@@ -27,3 +27,11 @@ Models are often right about *where* to look and wrong about *why*.
   finalist → apply what two of three agree on.
 - **Name check:** before adopting a name, a product or a claim about the market, have one model propose and another
   look for collisions, then verify the survivors yourself (package registry, code host, a web search).
+
+## Known limits
+
+- A reviewer CLI can fail before the model ever reads the diff (a default model the plan rejects, a flag swallowed as
+  the prompt). Smoke-test each CLI with a one-line prompt and an explicit model first; current commands are in the
+  latest `snapshots/` file.
+- Send new untracked files too (`git add -N` before `git diff`), and say what is already measured so the reviewer hunts
+  for what the tests cannot see. Reproduce each runtime claim on the old code before fixing it.
