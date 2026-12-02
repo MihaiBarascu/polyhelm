@@ -35,3 +35,6 @@ Models are often right about *where* to look and wrong about *why*.
   latest `snapshots/` file.
 - Send new untracked files too (`git add -N` before `git diff`), and say what is already measured so the reviewer hunts
   for what the tests cannot see. Reproduce each runtime claim on the old code before fixing it.
+- A measurement can be wrong too. Silent fallbacks (another backend, a missing optional native module) change
+  behaviour without an error, and side-by-side runs that share a cache, lock or port can push one side into one. Before
+  trusting an A/B, compare what each side actually loaded (startup logs), and start them one after the other.
