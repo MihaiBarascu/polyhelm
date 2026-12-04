@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- `worker-queues`: the model process keeps the slot lock (closing it would let a second worker take a task the first still writes); the gate may merge with a merge commit when its tree is the tested tree. Cards: replaying the per-attempt completion check found 2 false "done"s in 64; the corrected gate passed 9 sandbox scenarios.
+- `worker-queues`: the model process keeps the slot lock (closing it would let a second worker take a task the first still writes); the gate may merge with a merge commit when its tree is the tested tree. Cards: replaying the per-attempt completion check found 2 false "done"s in 64; the corrected gate passed 8 sandbox scenarios.
 - New skill `worker-queues`: coding workers drain a file queue unattended (atomic claims, a watchdog, one warm resume then a fresh session from the diff, a fixed prompt prefix for caching), and a merge gate that fails closed on exit status. Hypothesis cards `lessons/2026-11-24-file-queue-workers.md` (66 started, 64 done, 1 failed) and `lessons/2026-11-24-scripted-merge-gate.md`.
 - `route-every-task`: what the lead keeps, and search before delegating (known limit from `lessons/2026-11-24-search-before-delegating.md`).
 - `free-workers-paid-review` step 6: run the whole fast suite, judged by exit status. `second-opinion`: production-only behaviour passes tests. `visual-rescore`: a visual model can misread a component. Cards for both.
