@@ -38,3 +38,6 @@ Models are often right about *where* to look and wrong about *why*.
 - A measurement can be wrong too. Silent fallbacks (another backend, a missing optional native module) change
   behaviour without an error, and side-by-side runs that share a cache, lock or port can push one side into one. Before
   trusting an A/B, compare what each side actually loaded (startup logs), and start them one after the other.
+- A vulnerability scanner is a claim source too. Before changing code or scheduling downtime for a finding, check the
+  affected range in the primary advisory (OSV/GHSA) against the installed version, and check that a newer image or
+  package actually exists (`pull`, then compare the digest).
