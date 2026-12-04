@@ -12,7 +12,9 @@ Status: **hypothesis**, from one setup without a measured baseline. On one priva
 ten days, 64 ended done, 1 failed, 1 is unaccounted for (`lessons/2026-11-24-file-queue-workers.md`); about 120 merges
 went through its gate (`lessons/2026-11-24-scripted-merge-gate.md`). That setup judged its gate by summary lines and
 searched earlier output for the completion line. The exit-status gate, the per-attempt completion check, the worktree
-lock, staged publishing and the fast-forward merge below are corrections from two reviews and have not run yet.
+lock, staged publishing and the tested-commit merge below are corrections from reviews. On 4 Dec they went live in
+that setup; replaying the new completion check on its 64 done tasks found 2 that had not finished. They have not yet
+run on new tasks.
 
 ## Layout
 
@@ -21,7 +23,8 @@ lock, staged publishing and the fast-forward merge below are corrections from tw
 - Publish a task by writing it in a staging folder on the **same file system**, then `mv` it into `pending/`. A worker
   claims it with `mv` to `running/` and runs it only if that rename succeeded.
 - Two locks: one per worker slot, one per worktree, both held until cleanup ends. Start each worker in its own process
-  group (`setsid`), and close the lock descriptors in children (`flock -o`) so a leftover child cannot keep holding them.
+  group (`setsid`). Let the model process inherit the slot lock, so the slot stays busy while it can still write, even
+  if the worker loop was killed; close it (`9>&-`) for helpers such as `sleep`, so a leftover one cannot hold it.
 - Each worker takes its own slot lock without waiting (`flock -n`) and exits if it is held, so two copies never run
   one slot. A watchdog (cron, every few minutes) starts workers for slots that look free and logs a task whose output has been silent
   longer than your stall limit. A task in `running/` is stale only when its worker and all its children are gone:
@@ -77,8 +80,9 @@ lock, staged publishing and the fast-forward merge below are corrections from tw
 5. The slow tests of every touched area.
 6. Pass only if every step's **exit status** was zero and every required step actually ran. Never judge by parsing a
    summary line: a crash or a timeout prints no summary.
-7. Fast-forward the main branch to the tested commit (`git merge --ff-only`). If it cannot fast-forward, the main
-   branch moved: run the gate again. A new merge commit would be one the gate never tested.
+7. Put exactly the tested commit on the main branch: fast-forward, or a merge commit made only when the main branch is
+   still an ancestor of the tested commit (`git merge-base --is-ancestor`), so its tree is the tested tree. Otherwise
+   the main branch moved: run the gate again.
 
 A scheduled full run of every test on the main branch catches what the per-branch gate skipped.
 
