@@ -22,7 +22,9 @@ design decisions, hard logic and reviews. So they write and someone else checks.
 5. **Lead reads every diff and `git status`.** Look hardest at deleted tests, deleted helpers, and untracked scratch files
    left behind when a worker hits its time limit: a free model may remove a test that guarded a rule or leave broken debug
    files in the tree.
-6. **Run the checks** yourself: type check, lint, the touched tests. Before release, the full suite and the build.
+6. **Run the checks** yourself: type check, lint, the whole fast test suite (a change in one folder can break a test in
+   another), the slow tests of the touched areas. Optionally, a script runs them in order and stops on the first
+   failure, judged by exit status (see the Polyhelm skill `worker-queues`). Before release, the full suite and the build.
 7. **Cross-provider review** of the combined diff by a model from a different provider than the workers. On stateful logic,
    CSS layout interactions, copy generated from data, or security-sensitive diffs, run **two independent paid reviewers from different providers** in
    parallel (each restricted to read-only tools pointing at the diff file): in four comparable runs, the second reviewer

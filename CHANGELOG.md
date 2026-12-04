@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- New skill `worker-queues`: coding workers drain a file queue unattended (atomic claims, a watchdog, one warm resume then a fresh session from the diff, a fixed prompt prefix for caching), and a merge gate that fails closed on exit status. Hypothesis cards `lessons/2026-11-24-file-queue-workers.md` (66 started, 64 done, 1 failed) and `lessons/2026-11-24-scripted-merge-gate.md`.
+- `route-every-task`: what the lead keeps, and search before delegating (known limit from `lessons/2026-11-24-search-before-delegating.md`).
+- `free-workers-paid-review` step 6: run the whole fast suite, judged by exit status. `second-opinion`: production-only behaviour passes tests. `visual-rescore`: a visual model can misread a component. Cards for both.
+- CONTRIBUTING: a new skill may start as a hypothesis when it links its cards, triggers only on request and lists the rules that have not run.
 - Add Run 3 round 2 to `lessons/2026-12-02-pre-deploy-security-review.md`: an independent post-deploy verification found 0 regressions; two apparent regressions were a pre-existing bug (reproduced in the old image with the network off) and a test artifact (credentials in the URL made the browser load the UI framework twice).
 - `second-opinion` Known limits: a measurement can be wrong too (silent fallbacks, shared cache/lock in side-by-side runs), seen in runs 1 and 3 of `lessons/2026-12-02-pre-deploy-security-review.md`; run 1 round 2 recorded in that card.
 - Add Run 3 to `lessons/2026-12-02-pre-deploy-security-review.md`: a whole-stack A/B harness caught 2 regressions, two parallel reviewers (same provider with repo access, other provider with an isolated bundle) found plan and config issues, and measuring a reviewer's "suspected" item found a silent 14x SFTP slowdown.

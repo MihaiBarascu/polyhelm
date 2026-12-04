@@ -15,6 +15,8 @@ How:
    number of runs.
 2. One run is a hypothesis. A skill changes when comparable runs agree, or when a single run shows a clear failure worth
    warning about (mark it as a known limit).
+   A new skill may start as **Status: hypothesis** if it links its lesson cards, triggers only when the user explicitly
+   asks, and says which of its rules have not run yet. It is promoted or dropped when comparable runs agree.
 3. Write skills in tiers, not model names; put names in a dated `snapshots/` file.
 4. No client data, private URLs, credentials, or scripts that automate a service against its terms.
 5. Keep each skill short; put long reference material in the skill's own folder.

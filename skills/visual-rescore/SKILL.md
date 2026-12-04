@@ -25,4 +25,6 @@ rounds so the score means something.
 ## Known limits
 
 - Visual models praise and punish layout well but miss root causes in code; do not let them write the fix unchecked.
+- A visual model can misread what a component is (twice it called a card with one link "a second form"): confirm a
+  blocker in the DOM or the code before turning it into a rule (`lessons/2026-11-24-visual-misread-component.md`).
 - Large uploads can fail on capacity: split the sheets and ask the model to name the last page it saw.

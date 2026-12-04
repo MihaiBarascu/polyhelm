@@ -1,0 +1,8 @@
+# 2026-11-24 File queue feeds headless coding workers unattended
+- Task: implementation slices of one web product (feature + tests), drained from a file queue for ten days
+- Setup: lead=strongest model, deciding and merging; workers=a paid-plan coding model in a headless CLI, up to 3 at once, one git worktree per slice; queue folders with atomic `mv` claims, one lock per worker slot, a cron watchdog, a load limit, a budget guard; fixed rules block first in every prompt, task last; one warm resume, then a fresh session from `git diff`
+- Baseline: none measured; the numbers show the setup worked at volume, not that it beats an alternative. Comparisons still to run: manual dispatch vs the queue, one warm resume vs more, fixed prefix first vs task first
+- Evidence: 66 tasks started, 64 ended done, 1 failed, 1 not accounted for in the log. Resume events: 32 warm resumes, 9 fresh sessions from the diff, 5 later tries (events, not distinct tasks). Tokens: 19.6M uncached input vs 1,155M read from cache (~98% in aggregate); the share due to the fixed prefix was not measured. runs: 1 setup
+- Source: private run log, 23 Nov - 2 Dec 2026
+- Failure / limit: a long resumed session looped (hence one warm resume only); a provider rate limit hit several running workers in one burst (now waits, not a try); `pkill -f` with a pattern in the shell's own command line killed the shell; a leftover `sleep` held a worker's lock; two tasks rebuilt or renamed features that already existed because nobody searched first (`2026-11-24-search-before-delegating.md`); a review of the runner found it searched all earlier output for the completion line instead of the current attempt's
+- Status: hypothesis

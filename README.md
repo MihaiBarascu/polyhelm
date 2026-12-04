@@ -130,6 +130,7 @@ Always use a time limit, a separate worktree, and a review before merge — and 
 | [`visual-rescore`](skills/visual-rescore/SKILL.md) | you are improving how something looks and want a score that moves |
 | [`chat-apps-full-power`](skills/chat-apps-full-power/SKILL.md) | a chat app (Gemini, ChatGPT, Perplexity, Grok…) would do part of the job better: uploads, deep research, canvas, an agent driving your browser |
 | [`free-models`](skills/free-models/SKILL.md) | bounded work could run on free models, or your paid quota is running out |
+| [`worker-queues`](skills/worker-queues/SKILL.md) | you want coding workers to drain a queue unattended, with a scripted merge gate (hypothesis, opt-in) |
 | [`share-skills-across-agents`](skills/share-skills-across-agents/SKILL.md) | you run several coding agents and want one copy of your own skills for all of them |
 
 Also: [`snapshots/`](snapshots/) lists dated model names per tier, and [`lessons/`](lessons/) holds the

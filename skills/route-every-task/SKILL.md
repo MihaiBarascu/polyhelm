@@ -41,6 +41,12 @@ silently to a more expensive model. Today's concrete names per tier are in the P
    `second-opinion`).
 5. Report which models did what and what each one contributed.
 
+**What the lead keeps:** decisions about the data model, security, money and releases, the merge itself, and anything
+the user must decide. Other models may research options and implement a decision the lead wrote down; they do not make
+it. Before delegating implementation, search the code, tests and decision records for what already exists and name it
+in the brief: twice in one day a worker rebuilt or renamed something that existed (lesson card
+`2026-11-24-search-before-delegating.md`). To keep workers busy unattended, see the Polyhelm skill `worker-queues`.
+
 For chat apps (uploads, deep research, an agent driving your browser) see the Polyhelm skill `chat-apps-full-power`;
 for no-cost work, `free-models`.
 

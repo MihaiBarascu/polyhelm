@@ -8,4 +8,5 @@ Read a skill's file when its situation applies; do not load them all up front.
 - `skills/visual-rescore/SKILL.md`: improving how something looks with a score that moves.
 - `skills/chat-apps-full-power/SKILL.md`: using Gemini, ChatGPT, Perplexity, Grok and similar apps at full power.
 - `skills/free-models/SKILL.md`: doing bounded work on free models.
+- `skills/worker-queues/SKILL.md`: coding workers draining a file queue unattended, with a scripted merge gate (hypothesis, opt-in).
 - `skills/share-skills-across-agents/SKILL.md`: one repository of skills linked into every coding agent.
