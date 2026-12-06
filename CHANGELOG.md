@@ -8,14 +8,29 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Changed
+
+- `CONTRIBUTING.md` ("Releasing"): SemVer 0.x vs 1.0.0+ breaking-change rules, GitHub Release marked required for
+  Gemini CLI, and verified update steps for Claude Code, Gemini CLI, Antigravity and linked clones.
+- `AGENTS.md`: a release needs the version bump in all five manifests plus a pushed tag and GitHub Release, and each
+  install type updates differently.
+
+### Fixed
+
+- `scripts/validate.py`: strict SemVer 2.0.0 regex (ASCII digits only), safe handling of malformed manifest JSON
+  structures, exact string version comparison without `str()`, and skipping the `CHANGELOG.md` check when any manifest
+  version is invalid.
+
 ## [0.3.0] - 2026-12-06
 
 ### Added
 
 - New skill `worker-queues` (hypothesis, opt-in): coding workers drain a file queue unattended (atomic claims, a
-  watchdog, one warm resume then a fresh session from the diff, a fixed prompt prefix for caching), and a merge gate
-  that fails closed on exit status. Hypothesis cards `lessons/2026-11-24-file-queue-workers.md` (66 started, 64 done,
-  1 failed) and `lessons/2026-11-24-scripted-merge-gate.md`.
+  watchdog, one warm resume then a fresh session from the diff, a fixed prompt prefix for caching, and the model
+  process keeping the slot lock), and a merge gate that fails closed on exit status and allows a merge commit when its
+  tree is the tested tree. Hypothesis cards `lessons/2026-11-24-file-queue-workers.md` (66 started, 64 done, 1 failed;
+  replaying the per-attempt completion check found 2 false "done"s in 64) and
+  `lessons/2026-11-24-scripted-merge-gate.md` (corrected gate passed 8 sandbox scenarios).
 - `second-opinion`: a `Known limits` section (smoke-test reviewer CLIs; send untracked files; reproduce runtime
   claims; a measurement can be wrong too, through silent fallbacks or a shared cache/lock in side-by-side runs;
   scanner findings are claims too).
@@ -33,13 +48,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Hypothesis cards `lessons/2026-12-01-ultrawide-bleed-and-sheet-scale.md` and
   `lessons/2026-12-01-bulk-copy-fabrication.md`.
 - Runs 2-8 of `lessons/2026-11-30-dual-provider-diff-review.md` (26 P2/P3 bugs caught across 8 comparable runs).
+- Lesson cards `lessons/2026-11-24-production-only-cookie.md` and `lessons/2026-11-24-visual-misread-component.md`,
+  backing the `second-opinion` and `visual-rescore` known limits.
 - `snapshots/2026-12.md`: working Codex and Antigravity review commands; `gpt-6-luna` and `gpt-6-astra` work on a
   ChatGPT-plan Codex; `agy --mode plan -p` returns no review; the Gemini 4 CLI quota can run out for days.
-- README shows how to connect an agent to your browser's chat apps, how to run free models and how free OpenCode
-  models are named.
+- README shows how to connect an agent to your browser's chat apps, how to run free models, how free OpenCode models
+  are named, and aligns its overview with the dual-review and generated-copy fact-check rules.
 - `AGENTS.md` and `CLAUDE.md` for agents working on this repository, and a "Releasing" section in `CONTRIBUTING.md`.
-- `scripts/validate.py` fails when the five manifest versions differ or when `CHANGELOG.md` has no section for that
-  version.
+- `scripts/validate.py` fails when a manifest version is not a SemVer string, when the five manifest versions differ,
+  or when `CHANGELOG.md` has no section for that version.
 
 ### Changed
 
@@ -51,9 +68,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - `chat-apps-full-power`: lightbox-on-upload and downscaled-sheet blind spots.
 - `route-every-task`: what the lead keeps, and search before delegating (known limit from
   `lessons/2026-11-24-search-before-delegating.md`).
-- `worker-queues`: the model process keeps the slot lock, since closing it would let a second worker take a task the
-  first still writes; the gate may merge with a merge commit when its tree is the tested tree. Replaying the
-  per-attempt completion check found 2 false "done"s in 64; the corrected gate passed 8 sandbox scenarios.
 - `CONTRIBUTING.md`: a new skill may start as a hypothesis when it links its cards, triggers only on request and lists
   the rules that have not run.
 - The pull request template asks for a version bump when a skill changed.

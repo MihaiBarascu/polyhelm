@@ -23,11 +23,10 @@ How:
 
 ## Releasing
 
-Plugin installs update only when the version number changes. Because the manifests set `version`,
-`claude plugin update` compares that field, not commits, so commits pushed without a version bump never reach anyone
-who installed Polyhelm as a Claude Code plugin: on 6 Dec 2026 such an install was 22 commits behind while reporting
-"already at the latest version (0.2.0)". This was seen in Claude Code; other agents' plugin managers were not checked.
-A clone linked with `share-skills-across-agents` is not affected: it updates with `git pull`.
+Different install types pick up releases in different ways (see below). In Claude Code, `claude plugin update`
+compares the manifests' `version` field rather than commits, so commits pushed without a version bump never reach a
+Claude Code plugin install: on 6 Dec 2026 such an install was 22 commits behind while reporting "already at the latest
+version (0.2.0)". Gemini CLI `github-release` installs look for a published GitHub Release, not just commits.
 
 When a change should reach users (a skill or its files changed, not only a lesson card or a snapshot):
 
@@ -38,14 +37,25 @@ When a change should reach users (a skill or its files changed, not only a lesso
    under `## [X.Y.Z] - YYYY-MM-DD`, grouped as Added / Changed / Fixed / Removed, and update the compare links at the
    bottom. `scripts/validate.py` fails if the manifest version has no such section.
 3. Choose the number with [Semantic Versioning](https://semver.org/): patch (0.3.0 → 0.3.1) for edits to existing
-   skills, minor (0.3.x → 0.4.0) for a new or removed skill or a changed trigger. While the version is 0.x, a change
-   that breaks how someone uses a skill is also a minor bump.
-4. Commit as `Release X.Y.Z`, then tag and publish:
+   skills; minor (0.3.x → 0.4.0) for a new skill or a changed trigger; removing a skill or any change that breaks how
+   someone uses a skill is a major bump from 1.0.0 on, and a minor bump while the version is 0.x.
+4. Commit as `Release X.Y.Z`, then tag and publish a GitHub Release (required, not optional — Gemini CLI checks
+   releases):
    `git tag -a vX.Y.Z -m "Polyhelm X.Y.Z" && git push origin main vX.Y.Z`, and
    `gh release create vX.Y.Z --title "Polyhelm X.Y.Z" --notes "<that version's CHANGELOG section>"`.
 
 Every change between releases goes under `[Unreleased]` in `CHANGELOG.md`, in the same commit.
 
-To pull an update on a machine: `claude plugin marketplace update polyhelm`, then `claude plugin update polyhelm@polyhelm`.
-If the version did not change, the only way to get the new commits is `claude plugin uninstall polyhelm@polyhelm` and
-`claude plugin install polyhelm@polyhelm`.
+How each install picks up a release (verified on 6 Dec 2026):
+
+- **Claude Code plugin**: compares the `version` field. Run `claude plugin marketplace update polyhelm`, then
+  `claude plugin update polyhelm@polyhelm`. If the version did not change, only uninstall + install
+  (`claude plugin uninstall polyhelm@polyhelm` then `claude plugin install polyhelm@polyhelm`) gets the new commits.
+- **Gemini CLI extension** (checked in `@google/gemini-cli` 0.72.0 source): an install of type `github-release` checks
+  the latest GitHub Release `tag_name`, so a release must be published with `gh release create`; an install of type
+  `git` checks the remote HEAD commit with `git ls-remote`. Update with `gemini extensions update polyhelm`.
+- **Antigravity (`agy`)**: the plugin is a git clone in `~/.gemini/config/plugins/polyhelm`, and `agy plugin` has no
+  update command (`list`, `import`, `install`, `uninstall`, `enable`, `disable`, `validate`, `link`). Update with
+  `git -C ~/.gemini/config/plugins/polyhelm pull --ff-only`, then check `agy plugin list`. On 6 Dec 2026 this clone
+  had last been pulled on 2 Dec and showed 0.2.0 until pulled by hand.
+- **A clone linked with `share-skills-across-agents`**: `git pull`.
