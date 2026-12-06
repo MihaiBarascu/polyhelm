@@ -8,6 +8,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- `lessons/2026-12-06-reviewer-tier-same-diff.md` (hypothesis): on the same diff a CLI reviewer's small tier found nothing, its strong tier 3 bugs and its newest strong tier 8; smoke-test model IDs each session instead of trusting a stale "only X works" note.
+
 ### Changed
 
 - `CONTRIBUTING.md` ("Releasing"): SemVer 0.x vs 1.0.0+ breaking-change rules, GitHub Release marked required for
