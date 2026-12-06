@@ -1,4 +1,5 @@
 - [ ] Linked lesson card or issue with evidence (baseline, before → after, number of runs)
 - [ ] Skills still speak in tiers; model names only in a dated `snapshots/` file
 - [ ] `python scripts/validate.py` passes
+- [ ] If a skill changed: version bumped in all five manifests and `Unreleased` moved under it in `CHANGELOG.md`
 - [ ] No client data, private URLs, credentials, or automation against a service's terms

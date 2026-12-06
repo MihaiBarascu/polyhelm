@@ -6,7 +6,7 @@
     {
       "name": "polyhelm",
       "description": "Skills that route each part of a task to the AI model best at it, paid or free, and have a different model check the result.",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "source": "./",
       "author": { "name": "Mihai-Alexandru Barascu", "url": "https://github.com/MihaiBarascu" }
     }
