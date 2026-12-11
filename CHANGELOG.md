@@ -10,6 +10,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 
+- Record a single-run review lesson about URL origin checks for non-HTTP schemes.
+
 - Record a single-run hypothesis about reviewer model lookup failures and read-only review fallback.
 
 - `lessons/2026-12-06-reviewer-tier-same-diff.md` (hypothesis): on the same diff a CLI reviewer's small tier found nothing, its strong tier 3 bugs and its newest strong tier 8; smoke-test model IDs each session instead of trusting a stale "only X works" note.
