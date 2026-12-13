@@ -24,6 +24,8 @@ rounds so the score means something.
 
 ## Known limits
 
+- A full-page screenshot can leave lazy images blank. Keep the first view for timing, scroll through the page, check visible images have loaded and capture again before reporting a broken image (see `lessons/2026-12-13-scroll-before-review.md`).
+
 - Visual models praise and punish layout well but miss root causes in code; do not let them write the fix unchecked.
 - A visual model can misread what a component is (twice it called a card with one link "a second form"): confirm a
   blocker in the DOM or the code before turning it into a rule (`lessons/2026-11-24-visual-misread-component.md`).

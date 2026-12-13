@@ -8,6 +8,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+- Document how to check for lazy images before scoring full-page screenshots.
+
 ### Added
 
 - Record a single-run hypothesis about dependency reviews with filtered diffs.
