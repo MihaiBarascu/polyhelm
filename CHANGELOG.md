@@ -10,6 +10,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 
+- Record a single-run hypothesis about dependency reviews with filtered diffs.
+
 - Record a single-run review lesson about URL origin checks for non-HTTP schemes.
 
 - Record a single-run hypothesis about reviewer model lookup failures and read-only review fallback.
