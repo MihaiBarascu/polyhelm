@@ -8,6 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+- Record a single-run hypothesis: typecheck a free worker's branch, since its new test can pass on undefined.
 - Record a single-run hypothesis: run the second-model code review before the long check suite.
 - Document how to check for lazy images before scoring full-page screenshots.
 
