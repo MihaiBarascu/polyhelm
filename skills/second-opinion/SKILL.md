@@ -1,6 +1,6 @@
 ---
 name: second-opinion
-description: Check important findings, facts, patches and copy with a second, independent model before acting on them; facts go to a sourced researcher, code to a reviewer from another provider, runtime claims to measurement. Use when a decision costs real time or money, or when one model sounds sure.
+description: Check important findings, facts, patches and copy with a second, independent model before acting on them; facts go to a sourced researcher, code to a reviewer from another provider, runtime claims to measurement. Use when a decision costs real time or money, when one model sounds sure, or before merging code that touches money, accounts or background jobs, even with green tests.
 license: MIT
 ---
 
@@ -22,6 +22,12 @@ Models are often right about *where* to look and wrong about *why*.
 
 - **Patch pipeline:** model A writes a minimal diff plus a test → model B (other provider) reviews the pasted diff → the
   lead applies it, runs the checks and merges. Never apply a model's diff unread.
+- **Review after green tests:** before merging code that changes money, accounts, jobs or e-mail, give the exact diff to a
+  reviewer from another provider even if every test passes. Ask what happens when two requests overlap, a process dies between
+  two steps, a read or write is partial, a record predates the change, or an id belongs to another customer. Confirm each
+  finding in the code, ideally with a test that fails first; then fix it or write it down. It costs one reviewer run plus the
+  time to reproduce; skip it for stateless changes. Hypothesis (one run): a short second review of only the fixes, including code
+  they copied from a library, pays off too. Evidence: `lessons/2026-12-26-review-after-green-tests.md`.
 - **Three-way copy vote:** a blunt critic reviews the live page → two other models each mark every line keep / take /
   rewrite, looking at screenshots of the real page (judging copy without the layout misses tone) → the critic picks the most human
   finalist → apply what two of three agree on.

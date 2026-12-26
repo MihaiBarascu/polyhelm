@@ -26,6 +26,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Changed
 
+- `second-opinion`: a "review after green tests" pattern for code that changes money, accounts or jobs, and a matching trigger; evidence in
+  `lessons/2026-12-26-review-after-green-tests.md`.
+
 - `CONTRIBUTING.md` ("Releasing"): SemVer 0.x vs 1.0.0+ breaking-change rules, GitHub Release marked required for
   Gemini CLI, and verified update steps for Claude Code, Gemini CLI, Antigravity and linked clones.
 - `AGENTS.md`: a release needs the version bump in all five manifests plus a pushed tag and GitHub Release, and each
