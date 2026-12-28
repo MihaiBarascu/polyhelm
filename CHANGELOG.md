@@ -8,6 +8,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+- Record a trial of checking a preview button’s accessible name after typing.
+
 - Record a single-run hypothesis about testing arrow keys before and after zooming.
 
 - Record a single-run hypothesis: score a product clip with two vision models from different vendors and send only the fixes both name.
