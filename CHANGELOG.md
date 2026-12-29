@@ -8,6 +8,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+- Record a single-round hypothesis: fix what two critics both name on a page, then rescore the same sheet.
+
 - Record a trial of checking a preview button’s accessible name after typing.
 
 - Record a single-run hypothesis about testing arrow keys before and after zooming.
